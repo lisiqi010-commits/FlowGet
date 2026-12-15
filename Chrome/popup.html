@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>轻舟下载</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icon48.png" width="32" height="32" alt="">
+    <h1>轻舟下载</h1>
+    <button id="check" title="重新检测桌面端连接" aria-label="重新检测桌面端连接">
+      <span id="state" role="status">连接中</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 4v6h-6M4 20v-6h6M5 9a8 8 0 0 1 14-2l1 3M4 14l1 3a8 8 0 0 0 14-2"/>
+      </svg>
+    </button>
+  </header>
+  <p id="warning" role="alert" hidden>请打开轻舟下载，检查浏览器连接设置，然后点右上角重新检测。</p>
+  <main>
+    <div class="bar">
+      <h2>当前页视频</h2><span id="count">0</span>
+      <button id="scan">重新扫描</button>
+    </div>
+    <div id="videos"></div>
+    <p id="empty" role="status">正在查找视频…</p>
+    <p id="message" role="status" hidden></p>
+    <a href="https://app.bilibili.com/" id="official" target="_blank" rel="noopener noreferrer" hidden>打开 B 站官方客户端下载页 ↗</a>
+    <p class="note" id="note"></p>
+  </main>
+  <section>
+    <label>
+      <span>自动发现视频</span>
+      <input id="watch" type="checkbox" role="switch" disabled>
+    </label>
+    <p id="privacy">可选。授权所有网站后，在图标上显示视频数量。仅在本次浏览期间暂存视频链接，不读取 Cookie。</p>
+    <hr>
+    <label>
+      <span>自动接管下载</span>
+      <input id="automatic" type="checkbox" role="switch" disabled>
+    </label>
+    <p id="hint" aria-live="polite">正在读取设置…</p>
+  </section>
+  <footer hidden id="event"><span id="result"></span><time id="time"></time></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "123",
+  "name": "轻舟下载",
+  "version": "1.2.0",
+  "description": "下载可公开保存的 B 站投稿、MP4、WebM 和 HLS 点播。支持接管文件下载和右键发送链接。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkhWu5b/Somd0TrvmuhQZh44aLFAih7yTv9cuDAOdTRKK58I18uS3TQ7auIIZaviewxOqJeKXzKjt6jHXUfuDCJaEWqFL6UzoMVJsGvGwHqQkOqc6i6FoznGGbhjDqOFbFRYuJMExUKrEQNy1OWfCIqq9jqaPO+yuqLFv/aXZcNcNRXvtoiG//izkgUMLnl7G9NI3s76J4eJC7eaD50uZVw22PUpwLE95k2j3d8dS9ujsNRE5pWyc4N8+eVJJwDAQGq5hBZLSl8z6jBgk1b362FME3c4dStyWjG2AfFK4TwMN+PBHqwV9VwHh/r5oUyn+Bzm9cDy+NJGvW+umyITlhQIDAQAB",
+  "permissions": ["downloads", "contextMenus", "nativeMessaging", "storage", "notifications", "activeTab", "scripting", "webRequest"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "incognito": "not_allowed",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": {
+    "default_title": "轻舟下载",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png" }
+  },
+  "background": { "service_worker": "worker.js", "type": "module" }
+}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <RollForward>LatestMajor</RollForward>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Core/*.cs;../../Global.cs;../../UI/TransferPopup.xaml.cs" />
+    <Page Include="../../UI/TransferPopup.xaml" Link="UI/TransferPopup.xaml" />
+    <Page Include="../../UI/Styles.xaml" Link="UI/Styles.xaml" />
+    <Resource Include="../../Assets/logo.png" Link="Assets/logo.png" />
+  </ItemGroup>
+</Project>

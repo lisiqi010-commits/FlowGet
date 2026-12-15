@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <LangVersion>10</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>Assets\FlowGet.ico</ApplicationIcon>
+    <StartupObject>FlowGet.Program</StartupObject>
+    <AssemblyName>FlowGet</AssemblyName>
+    <Product>轻舟下载</Product>
+    <Version>1.2.0</Version>
+    <RollForward>LatestMajor</RollForward>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests\**;release\**;artifacts\**;Tools\**;Mac\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\FlowGet.ico" />
+    <Resource Include="Assets\logo.png" />
+    <Content Include="Chrome\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>
