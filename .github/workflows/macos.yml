@@ -2,6 +2,11 @@ name: Build and verify macOS apps
 
 on:
   workflow_dispatch:
+    inputs:
+      cross_sign_arm64:
+        description: Sign and verify the arm64 package on Intel when Apple runners are unavailable
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,10 +20,11 @@ jobs:
       matrix:
         include:
           - arch: arm64
-            runner: macos-latest
+            runner: ${{ inputs.cross_sign_arm64 && 'macos-15-intel' || 'macos-latest' }}
           - arch: x64
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
+    if: github.ref == 'refs/heads/main'
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
@@ -41,7 +47,17 @@ jobs:
           dotnet restore Mac/FlowGet.Mac.csproj --locked-mode
           python3 Tests/MacPackaging/test_package.py
       - name: Build, ad hoc sign, extract and run core, native bridge and UI checks
+        if: "!inputs.cross_sign_arm64 || matrix.arch == 'x64'"
         run: python3 Mac/Packaging/package.py --no-restore --rid osx-${{ matrix.arch }} --test
+      - name: Cross-build and verify Apple Silicon code signature only
+        if: inputs.cross_sign_arm64 && matrix.arch == 'arm64'
+        run: |
+          python3 Mac/Packaging/package.py --no-restore --rid osx-arm64
+          cd artifacts/mac
+          shasum -a 256 -c *.zip.sha256
+          ditto -x -k *.zip unpacked
+          codesign --verify --deep --strict --verbose=2 unpacked/FlowGet.app
+          lipo -verify_arch arm64 unpacked/FlowGet.app/Contents/MacOS/FlowGet
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: FlowGet-macOS-${{ matrix.arch }}
