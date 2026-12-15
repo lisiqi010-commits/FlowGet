@@ -57,7 +57,7 @@ jobs:
           shasum -a 256 -c *.zip.sha256
           ditto -x -k *.zip unpacked
           codesign --verify --deep --strict --verbose=2 unpacked/FlowGet.app
-          lipo -verify_arch arm64 unpacked/FlowGet.app/Contents/MacOS/FlowGet
+          test "$(lipo -archs unpacked/FlowGet.app/Contents/MacOS/FlowGet)" = "arm64"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: FlowGet-macOS-${{ matrix.arch }}
