@@ -90,13 +90,15 @@ def assemble(stage, rid, args):
     resources = contents / "Resources"
     resources.mkdir(parents=True)
     cmd = [args.dotnet, "publish", PROJECT, "-c", "Release", "-r", rid, "--self-contained", "true",
-           "-p:DebugType=None", "-p:DebugSymbols=false", "-p:PublishSingleFile=false", "-o", macos]
+           "-p:DebugType=None", "-p:DebugSymbols=false", "-p:PublishSingleFile=true", "-o", macos]
     if args.no_restore:
         cmd += ["--no-restore"]
     subprocess.run(cmd, cwd=ROOT, check=True)
-    for name in (HOST, "FlowGet.dll", "FlowGet.runtimeconfig.json", "FlowGet.deps.json",
-                 "libcoreclr.dylib", "libhostfxr.dylib", "libSkiaSharp.dylib"):
+    # macOS validates every nested executable under Contents/MacOS. Managed
+    # libraries must reside in the host bundle rather than beside the host.
+    for name in (HOST, "libAvaloniaNative.dylib", "libHarfBuzzSharp.dylib", "libSkiaSharp.dylib"):
         require((macos / name).is_file(), f"Missing self-contained component {name}")
+    require(not any(macos.rglob("*.dll")), "Unexpected loose managed assembly in Contents/MacOS")
     nested = sorted(path for path in macos.rglob("*") if path.is_file() and
                     (path.suffix == ".dylib" or path.name == "createdump"))
     for binary in [macos / HOST, *nested]:
