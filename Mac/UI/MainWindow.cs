@@ -75,7 +75,8 @@ internal sealed partial class MainWindow : Window
             BorderBrush = Line, BorderThickness = new(0,1,0,0), Padding = new(18,13),
             Child = Columns("*,10,Auto,10,Auto", location, new Border(), clearDone, new Border(), pauseAll)
         };
-        list.ItemTemplate = new FuncDataTemplate<Job>((job, _) => Row(job));
+        // Virtualized macOS rows briefly lose their item while being recycled.
+        list.ItemTemplate = new FuncDataTemplate<Job>((job, _) => job is null ? new Border() : Row(job));
         list.Styles.Add(new Style(x => x.OfType<ListBoxItem>())
         {
             Setters =

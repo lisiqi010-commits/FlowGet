@@ -172,6 +172,9 @@ internal static partial class Bridge
                 var answer = await handle(request);
                 await Send(pipe, answer, limit.Token);
             }
+#if FLOWGET_MAC
+            catch (Exception ex) when (MacStorage.Isolated) { Console.Error.WriteLine(ex); }
+#endif
             catch (Exception) { /* The caller may have timed out or closed Chrome. */ }
         }
     }

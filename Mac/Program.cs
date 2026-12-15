@@ -36,6 +36,7 @@ internal static class Program
                 return result.ok ? 0 : 2;
             }
             return AppBuilder.Configure<FlowApplication>().UseAvaloniaNative().UseSkia()
+                .With(new AvaloniaNativePlatformOptions { RenderingMode = [AvaloniaNativeRenderingMode.Software] })
                 .StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
         }
         catch (Exception ex)
